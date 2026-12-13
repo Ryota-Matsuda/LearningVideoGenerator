@@ -35,8 +35,9 @@ flowchart LR
 |---|---|
 | [要求・要件定義](docs/requirements.md) | 確定した基本要求・機能・非機能要件 |
 | [トレーサビリティ](docs/traceability.md) | 要求と要件、検証観点の対応 |
-| [基本設計](docs/design.md) | レビュー前の設計案 |
+| [基本設計](docs/design.md) | P0レビューを反映した設計案 |
 | [開発計画](docs/development_plan.md) | 段階的な技術検証と完了条件 |
+| [P1検証手順・結果](docs/verification/p1.md) | Python実行・ファイル受け渡しの環境別の記録 |
 | [原稿テンプレート](templates/narration_template.json) | JSON入力例 |
 
 ## 利用方法（設計案・未実装）
@@ -47,4 +48,12 @@ python generate_video.py --script narration.json --video silent.mp4 --output out
 
 ## 現在の状況
 
-要求・要件定義は完了。基本設計案を作成済み。Codexによるレビュー、実装、実行環境での検証は未実施です。現時点では利用可能な動画生成プログラムは含まれていません。
+P0の基本設計レビューは完了しました。P1では、Codexで原稿JSONの場面数取得と無音MP4のコピーを確認しました。通常のChatGPTでの別チャット実行とスマートフォンでの取得・再生は未確認です。
+
+[P1検証用スクリプト](tests/p1/verify_file_transfer.py) はPython標準ライブラリだけで動作します。音声付き動画を生成する本体は未実装です。
+
+自動テストはリポジトリのルートで実行します。サンプル動画は不要です。
+
+```bash
+python -B -m unittest discover -s tests/p1 -v
+```

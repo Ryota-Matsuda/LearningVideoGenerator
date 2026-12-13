@@ -1,6 +1,6 @@
 # 開発・技術検証計画 v0.1
 
-状態：計画案。全段階未検証。要件は [requirements.md](requirements.md)、設計案は [design.md](design.md) を参照。
+状態：P0完了、[P1検証中](verification/p1.md)。要件は [requirements.md](requirements.md)、設計案は [design.md](design.md) を参照。
 
 ## 1. 進め方
 
