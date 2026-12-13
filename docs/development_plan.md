@@ -1,6 +1,6 @@
 # 開発・技術検証計画 v0.1
 
-状態：P0完了、[P1検証中](verification/p1.md)。要件は [requirements.md](requirements.md)、設計案は [design.md](design.md) を参照。
+P0・[P1](verification/p1.md)完了（2026-12-13）。Codexの事前検証と実機検証の全9項目に合格し、iPhoneへの保存と3分間の通し再生を確認した。次はP2「実行環境」。要件は [requirements.md](requirements.md)、設計案は [design.md](design.md) を参照。
 
 ## 1. 進め方
 

@@ -1,6 +1,9 @@
 __pycache__/
 *.py[cod]
-/tests/fixtures/
+# Only the small, public P1 inputs belong in Git.
+/tests/fixtures/*
+!/tests/fixtures/p1_narration.json
+!/tests/fixtures/p1_silent.mp4
 /samples/*.mp4
 /samples/*.txt
 /samples/*.json

@@ -1,6 +1,34 @@
 # Learning Video Generator
 
-ChatGPTとの対話で得た知識を、音声付きの学習動画として蓄積し、効率的に復習できるようにするプロジェクトです。対話後の動画制作を自動化します。
+朝のニュースについてChatGPTと話したことを、日本語ナレーション付きの解説動画にして、あとから振り返るためのプロジェクトです。
+
+## このプロジェクトを始めたきっかけ
+
+毎朝、ChatGPTが自分専用のニュースサイトを更新してくれる仕組みを作りました。記事を読んで気になったことは、その場でChatGPTに音声で質問します。何度かやり取りするうちに疑問が解けて、「なるほど」と思える。そこまではよかったのです。
+
+ところが、話題が次々に広がるうちに、「今朝は何の話をしたんだっけ？」となることが増えました。サイトを開けば記事は読み返せます。そこに残っていないのが、自分が何を疑問に思い、どんな説明で納得したかです。
+
+そこで、その朝のやり取りを短いニュース解説動画にまとめ、元の記事と一緒にサイトに残すことにしました。
+
+ChatGPTの提案で動画生成サービスのHeyGenとの連携を試しましたが、当時の私の使い方では、動画を作り続けるには追加の費用が必要でした。一方、ChatGPTだけでも、追加料金なしで無音のモーショングラフィックスとナレーション原稿のテキストファイルまでは用意できました。
+
+**この二つから、今の契約のままChatGPTの中で音声付きの動画を作れないだろうか。** Pythonの勉強も兼ねて、ChatGPTからスクリプトを実行し、原稿を日本語の音声に変えて映像に重ねる方法を試すことにしました。
+
+その第一歩が、[P1で試した原稿と動画の受け渡し](docs/verification/p1.md)です。
+
+## 12秒のサンプルで試す
+
+「値上げ率が下がると、価格も下がる？」という問いを扱う[2場面の原稿](tests/fixtures/p1_narration.json)と[無音MP4](tests/fixtures/p1_silent.mp4)を同梱しています。Pythonの標準ライブラリだけで、原稿の読み込みと動画のコピーを試せます。
+
+リポジトリのルートで次のコマンドを実行してください。
+
+```bash
+python tests/p1/verify_file_transfer.py --script tests/fixtures/p1_narration.json --video tests/fixtures/p1_silent.mp4 --output p1-output.mp4
+```
+
+`scene_count` が `2`、`copy_verified` が `true` なら成功です。`p1-output.mp4` を開くと、6秒後に問いから答えに切り替わります。P1の出力は無音です。再実行時は `--output` に別のファイル名を指定してください。
+
+スマホから試す場合は、[通常のChatGPTでの実行手順](docs/verification/p1.md#p1-b-chatgpt環境での実機検証)に進んでください。
 
 ## システム境界
 
@@ -40,7 +68,7 @@ flowchart LR
 | [P1検証手順・結果](docs/verification/p1.md) | Python実行・ファイル受け渡しの環境別の記録 |
 | [原稿テンプレート](templates/narration_template.json) | JSON入力例 |
 
-## 利用方法（設計案・未実装）
+## 音声付き動画を生成するコマンド（設計案・未実装）
 
 ```bash
 python generate_video.py --script narration.json --video silent.mp4 --output output.mp4
@@ -48,7 +76,7 @@ python generate_video.py --script narration.json --video silent.mp4 --output out
 
 ## 現在の状況
 
-P0の基本設計レビューは完了しました。P1では、Codexで原稿JSONの場面数取得と無音MP4のコピーを確認しました。通常のChatGPTでの別チャット実行とスマートフォンでの取得・再生は未確認です。
+P0の基本設計レビューと[P1のファイル受け渡し検証](docs/verification/p1.md)が完了しました。通常のChatGPTで登録済みのPythonを別チャットから実行し、原稿の6場面を数え、コピーした無音MP4をiPhoneに保存して3分間の通し再生を確認しました。次は[P2の実行環境の検証](docs/development_plan.md)です。
 
 [P1検証用スクリプト](tests/p1/verify_file_transfer.py) はPython標準ライブラリだけで動作します。音声付き動画を生成する本体は未実装です。
 
