@@ -1,0 +1,53 @@
+{
+  "index": "https://pypi.org/simple",
+  "packages": {
+    "tinytag": {
+      "version": "2.3.2",
+      "license": "MIT",
+      "sha256": ["ebaf957915266b9c20414a10f8c5170a345aa039a794650d39d66e7d6b96199f"]
+    },
+    "ffmpeg-binaries": {
+      "version": "1.1.0",
+      "license": "MIT wrapper, see FFmpeg build license separately",
+      "sha256": [
+        "8d5fbaf2d28fcc72e8d2c22628977cf8863641592c9ec15358290490f9195b9e",
+        "b8a6d67f5895a8a105e25746db3bb3a4d6b76629cde22814f9866fd9af76a399"
+      ]
+    },
+    "pyopenjtalk-plus": {
+      "version": "0.4.1.post7",
+      "license": "MIT wrapper, separate engine, dictionary and voice licenses",
+      "sha256": [
+        "820c14e64dec75f2b55c9156858cdb06b7fcbd7524ddce54c3fadadf458f2fa9",
+        "eff2e6d08f61de8867df5e6d3b800ec288bb930e1d48945b2d99347a0d86dbfd"
+      ]
+    },
+    "numpy": {
+      "version": "2.2.6",
+      "license": "BSD-3-Clause and bundled notices",
+      "sha256": [
+        "b0544343a702fa80c95ad5d3d608ea3599dd54d4632df855e4c8d24eb6ecfa1c",
+        "1bc23a79bfabc5d056d106f9befb8d50c31ced2fbc70eedb8155aec74a45798f"
+      ]
+    },
+    "sudachipy": {
+      "version": "0.7.0",
+      "license": "Apache-2.0",
+      "sha256": [
+        "8d0429db2d02d408daa7dccd062a6d8c2984a07f8e448b49a3ea694377617658",
+        "dfc90631aa2276d2165e1995bc94b56c9f5bc27b875f43fb7d67e4a3b7346d4f"
+      ]
+    },
+    "sudachidict-core": {
+      "version": "20261015",
+      "license": "Apache-2.0 and dictionary notices",
+      "sha256": ["6d7774b518e64c88a0578975d569590b3dae3b3c834f166486aa611879ee9d98"]
+    }
+  },
+  "model": {
+    "file": "mei_normal.htsvoice",
+    "license": "CC BY 3.0",
+    "source": "https://github.com/tsukumijima/pyopenjtalk-plus/tree/master/pyopenjtalk/htsvoice",
+    "sha256": "f3be49a6838904a6c218790b64e07c3e83c1886e995dca284b413caab19184de"
+  }
+}

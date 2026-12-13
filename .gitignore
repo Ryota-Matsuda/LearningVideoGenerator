@@ -9,3 +9,6 @@ __pycache__/
 /samples/*.json
 /output.mp4
 /p1-output*.mp4
+# P2 isolated dependencies, temporary virtual environments and local reports
+/.p2-work/
+/.p2-cache/
