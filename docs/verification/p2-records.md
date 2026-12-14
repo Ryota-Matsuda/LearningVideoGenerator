@@ -401,6 +401,6 @@ Get-FileHash tests/p2/verify_model.py,tests/p2/verify_offline.py,tests/p2/depend
 | [NumPy 2.2.6](https://numpy.org/doc/2.2/license.html)、[SudachiPy 0.7.0](https://pypi.org/project/SudachiPy/0.7.0/)、[SudachiDict-core 20261015](https://pypi.org/project/SudachiDict-core/20261015/) | NumPyはBSD 3条項、Sudachi関連はApache 2.0。再配布する場合は同梱ライブラリや辞書の個別表示も確認する |
 | [HTS Voice “Mei”](https://github.com/tsukumijima/pyopenjtalk-plus/blob/master/pyopenjtalk/htsvoice/LICENSE_mei_normal.htsvoice) | MMDAgent Project Team、© 2009–2013 Nagoya Institute of Technology, Department of Computer Science。[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) の表示条件がある |
 
-モデルの利用条件と、生成音声を含む動画をWeb公開する場合の表示要否・表記方法を区別する。P3で採用前に確認し、条件が確定するまでは公開可と判定しない。
+モデルと生成音声それぞれの利用条件、表示例、同期後の動画の公開に関する未確定事項は[P3の調査記録](p3.md#licenses)を参照。条件が確定するまでは公開可と判定しない。
 
 NumPy 2.2.6はP2-A用の固定版。通常のChatGPTのD04・E01〜E04では既存の2.3.5を使用した。

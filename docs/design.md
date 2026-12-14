@@ -1,6 +1,29 @@
-# 基本設計メモ v0.2
+# 基本設計メモ v0.3
 
-状態：P0のレビューを反映した設計案。[要求・要件定義書](requirements.md) を優先する。以下の実装方式・名前・インターフェースは変更可能。
+[要求・要件定義書](requirements.md)を基準に、試作の実装と完成時の設計案を分けて示す。
+
+<a id="prototype"></a>
+
+## P3.5までに実装した範囲（2026年12月14日）
+
+[検証用CLI](../tests/p35/verify_video.py)の実行例。登録ファイルを同じ場所に置いた場合を示す。環境別の準備と検査結果は[P3.5](verification/p35.md)を参照。
+
+```bash
+python -B -P verify_video.py --script p35_narration.json --video p35_silent.mp4 --output p35-output
+```
+
+| 工程 | 検証用CLIの動作 |
+|---|---|
+| 入力 | 未使用の出力ディレクトリを作る。ffprobeで映像のみのH.264を確認。0秒から始まる60秒以内の動画と、動画全体に対応する1場面を受け付ける |
+| 環境 | [P3](../tests/p3/verify_speech.py)が[P2-D](../tests/p2/verify_offline.py)を呼び出す。音声用wheelとMeiを照合し、既存のNumPyを使う。FFmpegとffprobeはPATH上に必要 |
+| 音声 | 整数ID、区間、本文を検査し、`narration` をMeiで合成する。48,000 Hz・16ビット・モノラルのWAVを読み戻す。P3単体は複数場面のWAV生成に対応する |
+| 合成 | 音声が短ければ末尾に無音を追加し、長ければ切らずに停止する。映像をコピーし、音声をAACに変換して `pending.mp4` に書き出す |
+| 検査 | 映像の仕様と圧縮映像のハッシュを比較する。映像・音声をデコードし、音声形式、開始時刻、長さ、無音だけでないことを検査する。AACの時間・サンプル数の許容幅は試作で1,024サンプル分 |
+| 結果 | 合格時に `p35.mp4` を確定する。処理結果を標準出力と出力先の `result.json` に返す。音声工程の詳細は `speech` に含める。成功は終了コード0、失敗は非0 |
+
+`--output` は試作ではディレクトリを指定する。失敗時は `stage`、`error_code`、`message` を確認する。出力先の作成・書き込みに失敗するとJSONファイルが残らない場合がある。複数場面の同期と上限付きの再試行は未実装。
+
+以下の第1〜7章は本体の設計案。話速・同期の許容範囲や公開条件は未確定。
 
 ## 1. システム構成と処理フロー
 
@@ -35,7 +58,7 @@ flowchart TD
 | 実行制御 | CLI・処理順序・再試行制御 | Python | F09、F10 |
 | 環境管理 | 依存関係確認・許可された導入 | Python、pip | F01 |
 | 入力管理 | JSON・映像の読み込みと検証 | Python、ffprobe | F02、F03 |
-| 音声生成 | 場面ごとの日本語音声生成 | Kokoro、AivisSpeech等 | F04、F09 |
+| 音声生成 | 場面ごとの日本語音声生成 | 試作はpyopenjtalk-plusとMei | F04、F09 |
 | 音声同期 | 話速調整、無音追加、タイムライン構築 | FFmpeg、Python | F05 |
 | 動画合成 | 音声と映像の合成・書き出し | FFmpeg | F06、F07、F09 |
 | 出力検証 | 形式・ストリーム・時間整合性の確認 | ffprobe、FFmpeg | F09、F11 |
@@ -56,7 +79,7 @@ flowchart TD
 | 出力検証 | 結果管理 | 検証結果 |
 | 各モジュール | 結果管理 | エラー情報・処理ログ |
 
-## 3. インターフェース案
+## 3. 本体のインターフェース案（未実装）
 
 入力例は [narration_template.json](../templates/narration_template.json) を参照。UTF-8のJSON、`scenes` 配列に `id`（一意）、`title`、`start_sec`、`end_sec`（秒単位の数値）、`narration`（読み上げ本文）を持つ。
 
@@ -143,17 +166,17 @@ learning-video-generator/
     development_plan.md
 ```
 
-Pythonコード等は今後作成する。モデルの保管・配布方法はライセンス、容量、実行環境の制約を踏まえて決定する。
+現在の試作は `tests/p1`、`tests/p2`、`tests/p3`、`tests/p35` に置く。原稿と小さな無音動画は `tests/fixtures` に同梱し、モデル、wheel、生成物はGit管理外に置く。上記の `src/` と `generate_video.py` は将来の構成案。
 
 ## 7. 未確定事項
 
 | 項目 | 決定方法 |
 |---|---|
-| 音声合成エンジン | 日本語生成・料金・ライセンス・環境適合の検証 |
+| 音声合成エンジン | [Meiの公開条件](verification/p3.md#licenses)を確認して正式採用を判断 |
 | 話速上限 | 実際の音声の聞き取りやすさ |
 | 同期許容誤差 | 動画・音声の時間精度と視聴評価 |
 | 再試行回数 | 試作時の失敗パターン評価 |
 | 実行環境 | ChatGPTを優先し、制約時はGitHub Actions等を検討 |
-| 依存関係・モデル管理 | 新規セッションでの再現性検証 |
+| 依存関係・モデル管理 | P2のオフライン構築を基に、P7で別日・別チャットでの動画生成を検証 |
 
 MCP・外部アップロード機能は将来拡張候補。開発順序は [development_plan.md](development_plan.md) を参照。
