@@ -67,6 +67,8 @@ flowchart LR
 | [開発計画](docs/development_plan.md) | 段階的な技術検証と完了条件 |
 | [P1検証手順・結果](docs/verification/p1.md) | Python実行・ファイル受け渡しの環境別の記録 |
 | [P2検証手順・結果](docs/verification/p2.md) | 実行環境の自動準備・再利用と、スマホでの確認手順 |
+| [P3検証手順・結果](docs/verification/p3.md) | Meiの場面別WAV、試聴結果、通常のChatGPT向けの手順、公開条件 |
+| [P3.5検証手順・結果](docs/verification/p35.md) | 1場面の原稿と無音MP4から音声付きMP4を作り、スマホで試す手順 |
 | [原稿テンプレート](templates/narration_template.json) | JSON入力例 |
 
 ## 音声付き動画を生成するコマンド（設計案・未実装）
@@ -79,15 +81,19 @@ python generate_video.py --script narration.json --video silent.mp4 --output out
 
 P0の基本設計レビューと[P1のファイル受け渡し検証](docs/verification/p1.md)が完了しました。通常のChatGPTで登録済みのPythonを別チャットから実行し、原稿の6場面を数え、コピーした無音MP4をiPhoneに保存して3分間の通し再生を確認しました。
 
-[P2の実行環境の検証](docs/verification/p2.md)を進めています。通常のChatGPTでは、既存のFFmpegとffprobeで12秒の動画を読み取れました。PyPIからの直接取得には失敗しましたが、[P2-D](docs/verification/p2-records.md#d)でプロジェクトに登録した配布ファイルから音声合成ライブラリと辞書を導入し、再インストールせずに使えることを確認しました。
+[P2の実行環境の検証](docs/verification/p2.md)は2026年12月14日に完了しました。通常のChatGPTでは、既存のFFmpegとffprobeで12秒の動画を読み取れました。PyPIからの直接取得には失敗しましたが、[P2-D](docs/verification/p2-records.md#d)でプロジェクトに登録した配布ファイルから音声合成ライブラリと辞書を導入し、再インストールせずに使えることを確認しました。
 
-[P2-E](docs/verification/p2.md#p2-e-モデルの読み込みと再利用を確かめる)では、通常のChatGPTとWindowsのCodexでMeiの読み込み、再利用、空の保存先からの再構築を確認しました。通常のChatGPTでは別チャットでもファイルを再登録せずに読み込めました（E01〜E04合格）。次は別の日に自宅PCを停止し、スマホだけで再現できるかを確認します（E05）。
+[P2-Eの翌朝の検証](docs/verification/p2.md#e05-result)では、自宅PCを停止し、スマホで通常のChatGPTの新しいチャットを開きました。ファイルの再登録や手動構築、追加料金なしでMeiを読み込めました（E05相当で合格）。
 
-[P1検証用スクリプト](tests/p1/verify_file_transfer.py) はPython標準ライブラリだけで動作します。音声付き動画を生成する本体は未実装です。
+[P3の日本語音声生成](docs/verification/p3.md)では、WindowsのCodexと通常のChatGPTで本編2場面の生成・試聴に合格しました。例文の「何円」を「なにえん」と読む点は今回の試作では許容し、[動画のWeb公開条件](docs/verification/p3.md#licenses)は保留しています。
+
+[P3.5](docs/verification/p35.md)では、スマホから通常のChatGPTに指示し、1場面の原稿と無音MP4から6秒の音声付きMP4を作成できました。スマホで取得・再生し、ナレーションを語尾まで聞き取れました。追加料金や手動インストールは不要でした。次はP4で元の無音動画と画質・解像度・再生時間を比較します。
 
 自動テストはリポジトリのルートで実行します。サンプル動画は不要です。
 
 ```bash
 python -B -m unittest discover -s tests/p1 -v
 python -B -m unittest discover -s tests/p2 -v
+python -B -m unittest discover -s tests/p3 -v
+python -B -m unittest discover -s tests/p35 -v
 ```

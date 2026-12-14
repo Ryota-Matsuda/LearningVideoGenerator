@@ -1,6 +1,6 @@
 # 開発・技術検証計画 v0.2
 
-P0・[P1](verification/p1.md)完了（2026-12-13）。iPhoneへの保存と3分間の通し再生を確認した。[P2「実行環境」](verification/p2.md)は進行中。通常のChatGPTでMeiの読み込みと別チャットでの自動再構築に成功した。次は別日にスマホだけで再現できるかを確認する（E05）。要件は [requirements.md](requirements.md)、設計案は [design.md](design.md) を参照。
+P0・[P1](verification/p1.md)完了（2026-12-13）。[P2](verification/p2.md)と[P3.5](verification/p35.md)完了（2026-12-14）。[P3](verification/p3.md)は生成・試聴に合格、Web公開条件は保留。次はP4で単一場面の画質・解像度・再生時間を確認する。要件は [requirements.md](requirements.md)、設計案は [design.md](design.md) を参照。
 
 ## 1. 進め方
 
@@ -31,13 +31,13 @@ P2-AはWindowsのCodexでの事前検証。B以降の運用可否は通常のCha
 | [P2-B](verification/p2-records.md#b) | 既存の動画ツールとPyPI経由の導入 | 動画は成功。TinyTagの取得は不合格。モデルは未検証。直接取得の再試行は行わずCへ |
 | [P2-C](verification/p2-records.md#c) | 外部通信なしで既存のライブラリ、辞書、エンジン、モデルを調査 | 調査合格。Mei関連の不足6項目と既存のNumPy 2.3.5を確認。Dへ |
 | [P2-D](verification/p2-records.md#d) | プロジェクト登録ファイルからのオフライン導入 | 通常のChatGPTでD04合格。音声合成用wheel 3本と既存NumPyで導入・再利用に成功。D01の別チャット条件は未確認 |
-| [P2-E](verification/p2.md#p2-e-モデルの読み込みと再利用を確かめる) | モデルの読み込み、同一環境での再利用、空の保存先・別チャット・別日での再現 | 通常のChatGPTでE01〜E04合格。E05で別日に自宅PCを停止し、スマホから追加料金・手動構築なしで再現できるかを確認する |
+| [P2-E](verification/p2.md#p2-e-モデルの読み込みと再利用を確かめる) | モデルの読み込み、同一環境での再利用、空の保存先・別チャット・別日での再現 | 通常のChatGPTでE01〜E04合格。翌朝のスマホでのinitial実行は[E05相当で合格](verification/p2.md#e05-result) |
 
 TinyTagは導入試験用。Bの失敗は残し、P3への移行は実際の音声合成候補で判断する。成立する候補がない場合は、次節に沿って代替環境を検討する。
 
-### P3の先行作業
+### P3・P3.5の進捗
 
-[新しいCodexチャットへの指示と準備済みファイル](verification/p3-start.md)を参照。P2の完了判定は[E05](verification/p2.md#e05)の結果を待ち、Windowsでの場面別の日本語音声生成、試聴の準備、公開条件の調査は先に進める。
+[P3](verification/p3.md)ではWindowsのCodexと通常のChatGPTで本編2場面の生成・機械検査・試聴に合格した。例文の「なにえん」は利用者が許容した。同期後の動画の公開条件（N13）は保留し、非公開で[P3.5](verification/p35.md)を実施した。スマホから通常のChatGPTに指示し、追加料金・手動インストールなしで6秒の音声付きMP4を取得・再生して、原稿を語尾まで聞き取れた。
 
 ## 3. 実行環境の選択
 

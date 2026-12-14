@@ -1,9 +1,11 @@
 __pycache__/
 *.py[cod]
-# Only the small, public P1 inputs belong in Git.
+# Only the small, public verification inputs belong in Git.
 /tests/fixtures/*
 !/tests/fixtures/p1_narration.json
 !/tests/fixtures/p1_silent.mp4
+!/tests/fixtures/p35_narration.json
+!/tests/fixtures/p35_silent.mp4
 /samples/*.mp4
 /samples/*.txt
 /samples/*.json
@@ -12,3 +14,8 @@ __pycache__/
 # P2 isolated dependencies, temporary virtual environments and local reports
 /.p2-work/
 /.p2-cache/
+# P3 offline dependencies, listening samples and reports
+/.p3-work/
+*.wav
+# P3.5 local verification outputs
+/.p35-work/
