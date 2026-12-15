@@ -1,12 +1,18 @@
-# P4 単一場面の動画合成・品質確認への引き継ぎ
+# P4 単一場面の動画合成・品質確認の着手時メモ
 
-## 新しいCodexチャットに貼る依頼文
+> P4は2026年12月16日に合格・完了。以下は2026年12月14日の着手時点の記録。[P4の最終結果と再検査の手順](p4.md)
+
+<details>
+<summary>着手時に使った依頼文</summary>
+
 
 ```text
 LearningVideoGeneratorのP4「単一場面の動画合成・品質確認」を開始してください。
 docs/verification/p4-start.md と P3.5の記録を読み、まずWindowsのCodexで、合成前後の画質・解像度・再生時間と音声付きMP4の再生可否を確認してください。
 通常のChatGPTでも試せる手順を用意し、環境別に結果と未確認事項を記録してください。実機での操作や視聴など、私の確認が必要になったら呼んでください。
 ```
+
+</details>
 
 ## 開始時点
 
@@ -17,7 +23,7 @@ docs/verification/p4-start.md と P3.5の記録を読み、まずWindowsのCodex
 | 比較の基準 | [p35_silent.mp4](../../tests/fixtures/p35_silent.mp4)。H.264、960×540、24 fps、144フレーム、6秒。P1の12秒版から試料を作る際に再エンコードしているので、合成直前のこのファイルを使う |
 | 原稿・処理 | [p35_narration.json](../../tests/fixtures/p35_narration.json) の場面ID 2。[verify_video.py](../../tests/p35/verify_video.py) が5.76秒のWAVに無音を補い、映像をコピーしてAACと合成した |
 | Windowsの出力 | `.p35-work/check/p35.mp4` と同じフォルダの `result.json`。なければ[Windowsでの再現手順](p35.md#windows)を参照 |
-| 通常のChatGPTの出力 | `.p35-work/chatgpt-results/2026-12-14/result.json` に控えあり。MP4本体は未受領。手元にあるのはWindows版のみ |
+| 通常のChatGPTの出力 | 着手時点では `.p35-work/chatgpt-results/2026-12-14/result.json` のみ。MP4本体は12月16日に受領し照合した。[保存先と測定記録](p4.md#evidence) |
 
 ## P4で確認すること
 

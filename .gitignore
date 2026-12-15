@@ -19,3 +19,5 @@ __pycache__/
 *.wav
 # P3.5 local verification outputs
 /.p35-work/
+# P4 local media, comparison reports and device results
+/.p4-work/
