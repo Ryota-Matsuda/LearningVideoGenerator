@@ -28,10 +28,10 @@
 | 要件 | 確認できた範囲 | 残る確認 |
 |---|---|---|
 | F01、N03、N06 | [P2](verification/p2.md)でWindowsと通常のChatGPTの両方で登録用の配布ファイルから環境を構築・再利用。[P3.5](verification/p35.md)でスマホから手動導入なしで生成 | 実行環境が変わった場合の互換性と不足時の対応 |
-| F02、F03 | [P1](verification/p1.md)でJSONとMP4を読み込み、[P3.5](verification/p35.md)で1場面の区間と動画時間を照合 | P5・P6で場面間の重複や不正時刻、欠損・破損などを検証 |
-| F04、N07、N08 | [P3](verification/p3.md)で本編2場面を別々に合成・試聴。合成関数を場面処理から分離 | 実エンジンの差し替えは未検証。「何円」の読みは今回の試作で許容 |
-| F05 | [P3.5](verification/p35.md)で1場面の末尾に0.24秒の無音を追加 | P5で長い音声、話速調整、複数場面、場面間の空白を検証 |
-| F06、F07、F11、N09 | [P3.5](verification/p35.md#results)で合成・スマホ再生。[P4](verification/p4.md#results)でWindows版と通常のChatGPT版をWindows上で検査し、全144枚の画素・表示時刻、960×540、24 fps、6秒の維持を確認。Windows版も視聴済み | P5で複数場面の同期と場面間の空白を検証 |
+| F02、F03 | [P1](verification/p1.md)でJSONとMP4を読み込み、[P3.5](verification/p35.md)で1場面の区間と動画時間を照合。[P5](verification/p5.md#results)で複数場面の時系列・動画範囲を検査し、重複のある試料を拒否 | P6で不正入力、欠損・破損などの原因通知を検証 |
+| F04、N07、N08 | [P3](verification/p3.md)で本編2場面を別々に合成・試聴し、合成関数を場面処理から分離。[P5](verification/p5.md#results)でWindowsと通常のChatGPTの場面別WAVが一致し、通常のChatGPT版の聞き取りを利用者が確認 | 実エンジンの差し替えは未検証。「何円」の読みは今回の試作で許容 |
+| F05 | [P3.5](verification/p35.md)で1場面の末尾に無音を追加。[P5](verification/p5.md#results)で話速調整、無音補足、2場面の配置と空白を機械検査し、利用者が約1.092倍の聞き取りと場面の切り替えを確認 | 正式な話速上限と同期許容誤差、P6の同期失敗時の処理 |
+| F06、F07、F11、N09 | [P3.5](verification/p35.md#results)で合成・スマホ再生。[P4](verification/p4.md#results)で全144枚の画素・表示時刻、960×540、24 fps、6秒の維持を確認。[P5](verification/p5.md#results)で両環境の12秒の映像データと288枚の表示時刻の一致、AACデコード後の各場面の波形と空白を検査し、通常のChatGPT版の視聴にも合格 | P6の検証失敗時の処理 |
 | F08、F09、N10、N12 | [P3.5のテスト](../tests/p35/test_verify_video.py)で一部の異常と検査失敗時に完成ファイルを確定しない動作を確認。JSONに失敗工程・原因を記録 | P6で工程別の再試行、上限、通知と失敗時のログを検証 |
 | F10、F12、N02 | [P1](verification/p1.md)と[P3.5](verification/p35.md#chatgpt)でスマホから指示し、結果を取得 | P6・P7で失敗時の通知と通し操作を確認 |
 | N01、N04、N05 | [P2-E05相当](verification/p2.md#e05-result)で自宅PC停止中に別日・別チャットでMeiを読み込み。P3.5で追加料金なしの動画生成を確認 | P7で自宅PC停止・別日・新規チャットの条件を動画取得まで通して確認 |

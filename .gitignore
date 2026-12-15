@@ -6,6 +6,7 @@ __pycache__/
 !/tests/fixtures/p1_silent.mp4
 !/tests/fixtures/p35_narration.json
 !/tests/fixtures/p35_silent.mp4
+!/tests/fixtures/p5_narration.json
 /samples/*.mp4
 /samples/*.txt
 /samples/*.json
@@ -21,3 +22,5 @@ __pycache__/
 /.p35-work/
 # P4 local media, comparison reports and device results
 /.p4-work/
+# P5 local synchronization results
+/.p5-work/

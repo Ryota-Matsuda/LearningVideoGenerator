@@ -2,12 +2,15 @@
 
 朝のニュースについてChatGPTと話したことを、日本語ナレーション付きの解説動画にして、あとから振り返るためのプロジェクトです。
 
-**2026年12月14日、スマホから通常のChatGPTに指示して、6秒の日本語音声付きMP4を作成・再生できました。** 追加料金や手動インストールは不要でした。現在の試作は1場面用です。
+**2026年12月14日、スマホから通常のChatGPTに指示して、6秒の日本語音声付きMP4を作成・再生できました。** 追加料金や手動インストールは不要でした。
 
 **12月16日、単一場面の動画合成・品質確認（P4）が完了しました。** 通常のChatGPT版とWindows版の両方で、音声を加えても全144フレームの画素と表示時刻が変わらず、解像度960×540と再生時間6秒が保たれました。
 
+**同日、場面単位の同期（P5）が完了しました。** Windowsと通常のChatGPTで、2場面の音声配置、話速調整、場面間の0.45秒の空白を確認しました。利用者による視聴も、語尾の聞き取りと場面の切り替えを含む3項目すべて合格しました。
+
 - [スマホで音声付き動画を作る（P3.5）](docs/verification/p35.md#chatgpt)
 - [画質・再生時間の検証結果（P4）](docs/verification/p4.md#results) · [再検査の手順](docs/verification/p4.md#windows)
+- [2場面の同期結果（P5）](docs/verification/p5.md#results) · [スマホで試す手順](docs/verification/p5.md#chatgpt)
 - [開発計画](docs/development_plan.md) · [要件ごとの確認状況](docs/traceability.md#evidence)
 
 ## このプロジェクトを始めたきっかけ
@@ -70,7 +73,7 @@ flowchart LR
 - 既存契約以外の追加料金ゼロ、自宅PCの起動不要、スマートフォンからChatGPTに指示するだけで利用できることを目指します。
 - 試作ではPythonからpyopenjtalk-plusとMeiで音声を生成し、FFmpegとffprobeで合成・検査します。通常のChatGPTでは登録済みの配布ファイルから音声環境を準備します。
 - [P2のスマホ検証](docs/verification/p2.md#e05-result)で自宅PCを停止した状態でのモデル読み込みを確認しました。動画生成まで含めた別日・別チャットでの再現性はP7で確認します。
-- 複数場面の同期、上限付きの再試行、[生成動画のWeb公開条件](docs/verification/p3.md#licenses)は引き続き検証します。
+- 上限付きの再試行と[生成動画のWeb公開条件](docs/verification/p3.md#licenses)は引き続き検証します。
 - 処理本体は実行環境から独立させます。MCPやアップロード機能は将来の拡張候補です。
 - GitHubで管理し、Codexを設計レビュー・実装・テストに活用します。
 
@@ -87,11 +90,12 @@ flowchart LR
 | [P3検証手順・結果](docs/verification/p3.md) | Meiの場面別WAV、試聴結果、通常のChatGPT向けの手順、公開条件 |
 | [P3.5検証手順・結果](docs/verification/p35.md) | 1場面の原稿と無音MP4から音声付きMP4を作り、スマホで試す手順 |
 | [P4検証手順・結果](docs/verification/p4.md) | 合成前後の全144フレームの画素・表示時刻と音声付きMP4の再生確認 |
+| [P5検証手順・結果](docs/verification/p5.md) | 2場面の話速調整、音声配置、空白の検査とスマホでの視聴手順 |
 | [原稿テンプレート](templates/narration_template.json) | JSON入力例 |
 
 ## 自動テスト
 
-自動テストはリポジトリのルートで実行します。P4までの67件は、同梱ファイルとPython 3.11以上の標準ライブラリで実行できます。
+自動テストはリポジトリのルートで実行します。P5までの73件は、同梱ファイルとPython 3.11以上の標準ライブラリで実行できます。
 
 ```bash
 python -B -m unittest discover -s tests/p1 -v
@@ -99,4 +103,5 @@ python -B -m unittest discover -s tests/p2 -v
 python -B -m unittest discover -s tests/p3 -v
 python -B -m unittest discover -s tests/p35 -v
 python -B -m unittest discover -s tests/p4 -v
+python -B -m unittest discover -s tests/p5 -v
 ```

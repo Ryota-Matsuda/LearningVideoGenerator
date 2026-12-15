@@ -21,9 +21,11 @@ python -B -P verify_video.py --script p35_narration.json --video p35_silent.mp4 
 | 検査 | 映像の仕様と圧縮映像のハッシュを比較する。映像・音声をデコードし、音声形式、開始時刻、長さ、無音だけでないことを検査する。AACの時間・サンプル数の許容幅は試作で1,024サンプル分 |
 | 結果 | 合格時に `p35.mp4` を確定する。処理結果を標準出力と出力先の `result.json` に返す。音声工程の詳細は `speech` に含める。成功は終了コード0、失敗は非0 |
 
-`--output` は試作ではディレクトリを指定する。失敗時は `stage`、`error_code`、`message` を確認する。出力先の作成・書き込みに失敗するとJSONファイルが残らない場合がある。複数場面の同期と上限付きの再試行は未実装。
+`--output` は試作ではディレクトリを指定する。失敗時は `stage`、`error_code`、`message` を確認する。出力先の作成・書き込みに失敗するとJSONファイルが残らない場合がある。
 
 [P4の検査用CLI](../tests/p4/verify_quality.py)は合成後に別途実行する。P3.5の6秒の試料と最上位の実行記録を照合し、映像・音声の再検査に加え、MP4全体の時間と全144フレームの画素・表示時刻を調べる。[実行手順と測定結果](verification/p4.md)を参照。
+
+[P5の同期検証CLI](../tests/p5/verify_sync.py)はP3の場面別WAVとP3.5の合成・検査処理を利用する。場面ごとに話速を調整し、48,000 Hzのタイムラインに配置する。合成後にAACをデコードし、指定位置での各場面の波形と無音区間を検査する。話速上限は試作で1.15倍。Windowsと通常のChatGPTで生成した12秒の2場面を機械検査し、通常のChatGPT版は利用者の視聴にも合格した。[実行手順と測定結果](verification/p5.md)
 
 以下の第1〜7章は本体の設計案。話速・同期の許容範囲や公開条件は未確定。
 
@@ -168,7 +170,7 @@ learning-video-generator/
     development_plan.md
 ```
 
-現在の試作は `tests/p1`、`tests/p2`、`tests/p3`、`tests/p35`、`tests/p4` に置く。原稿と小さな無音動画は `tests/fixtures` に同梱し、モデル、wheel、生成物はGit管理外に置く。上記の `src/` と `generate_video.py` は将来の構成案。
+現在の試作は `tests/p1`、`tests/p2`、`tests/p3`、`tests/p35`、`tests/p4`、`tests/p5` に置く。原稿と小さな無音動画は `tests/fixtures` に同梱し、モデル、wheel、生成物はGit管理外に置く。上記の `src/` と `generate_video.py` は将来の構成案。
 
 ## 7. 未確定事項
 
